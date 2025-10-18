@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday Butki</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    min-height: 100vh;
+    font-family: 'Pacifico', cursive;
+    background: url('love.jpg.jpg') center center/cover no-repeat fixed;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before { /* soft dark overlay for readability */
+    content: "";
+    position: fixed;
+    left: 0; top: 0; width: 100vw; height: 100vh;
+    background: rgba(20, 20, 20, 0.3);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .container {
+    max-width: 700px;
+    margin: auto;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-top: 40px;
+    color: #ff69b4;
+    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493, 0 0 30px #ff69b4;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease;
+  }
+  h1.show { opacity: 1; transform: scale(1); }
+
+  button {
+    margin: 20px auto 0;
+    padding: 15px 30px;
+    background: #ff1493;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff69b4;
+    transition: background 0.3s ease, opacity 0.8s, transform 0.8s;
+    opacity: 0;
+    transform: translateY(20px);
+    display: block;
+    max-width: 300px;
+  }
+  button.show { opacity: 1; transform: translateY(0); }
+
+  .cute-gif {
+    width: 150px;
+    margin-top: 1rem;
+    opacity: 0;
+    transition: opacity 1s ease;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #fff3;
+  }
+  .cute-gif.show { opacity: 1; }
+  .cake-section {
+    margin-top: 30px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 1s, max-height 1s;
+  }
+  .cake-section.show { opacity: 1; max-height: 600px; }
+  .cake-img {
+    display: block;
+    margin: 15px auto 0 auto;
+    max-width: 350px;
+    width: 90%;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #ff1493;
+    background: #fff;
+  }
+  .greeting-card {
+    background: rgba(255, 20, 147, 0.2);
+    border: 2px solid #ff1493;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 1.5rem;
+    color: #fff0f6;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 1.5s, max-height 1.5s;
+  }
+  .greeting-card.show { opacity: 1; max-height: 500px; }
+  .heart {
+    font-size: 3rem;
+    color: #ff1493;
+    animation: heartbeat 1.5s infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.6); }
+  }
+  /* Fireworks and Sparkles canvas on top, pointer-events:none for click flow */
+  .fireworks, .sparkles {
+    position: fixed;
+    left: 0; top: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks" class="fireworks"></canvas>
+<canvas id="sparkles" class="sparkles"></canvas>
+
+<div class="container">
+  <h1 id="birthdayText">Happy Birthday Butki <span class="heart">❤️</span></h1>
+  <img id="cuteGif" class="cute-gif" src="https://i.gifer.com/Aq.gif" alt="Cute Animated GIF" />
+  <button id="ourLoveBtn">Our Love ❤️</button>
+  <div class="cake-section" id="cakeSection">
+    <p style="font-size:1.8rem;"> Let's Cut the Cake! 🎂</p>
+    <img class="cake-img" src="cake.jpg.jpg" alt="Birthday Cake" />
+  </div>
+  <div class="greeting-card" id="greetingCard">
+    <p>
+      To my dearest Aastha,<br><br>
+      Wishing you endless joy and love on your special day.<br><br>
+      You mean the world to me, and I’m lucky to share this beautiful journey with you.<br><br>
+      Happy Birthday, my love! 💖
+    </p>
+  </div>
+</div>
+
+<script>
+// Animate intro
+const birthdayText = document.getElementById('birthdayText');
+const cuteGif = document.getElementById('cuteGif');
+const ourLoveBtn = document.getElementById('ourLoveBtn');
+const cakeSection = document.getElementById('cakeSection');
+const greetingCard = document.getElementById('greetingCard');
+birthdayText.classList.add('show');
+cuteGif.classList.add('show');
+setTimeout(() => { ourLoveBtn.classList.add('show'); }, 4000);
+ourLoveBtn.style.display = 'none';
+setTimeout(() => { ourLoveBtn.style.display = "inline-block"; }, 4000);
+ourLoveBtn.addEventListener('click', () => {
+  ourLoveBtn.style.display = 'none';
+  cakeSection.classList.add('show');
+  setTimeout(() => { greetingCard.classList.add('show'); }, 4000);
+});
+
+// Fireworks
+const canvasFw = document.getElementById('fireworks');
+const ctxFw = canvasFw.getContext('2d');
+function resizeFw() { canvasFw.width = window.innerWidth; canvasFw.height = window.innerHeight; }
+resizeFw();
+window.addEventListener('resize', resizeFw);
+
+class Firework {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random()*canvasFw.width;
+    this.y = canvasFw.height + 10;
+    this.targetY = Math.random()*canvasFw.height/2;
+    this.speed = 3 + Math.random()*3;
+    this.particles = [];
+    this.exploded = false;
+  }
+  update() {
+    if (!this.exploded) {
+      this.y -= this.speed;
+      if (this.y <= this.targetY) {
+        this.exploded = true;
+        for (let i=0; i<30; i++) this.particles.push(new Particle(this.x, this.y));
+      }
+    } else {
+      this.particles.forEach(p => p.update());
+      this.particles = this.particles.filter(p => !p.done);
+      if (this.particles.length === 0) this.reset();
+    }
+  }
+  draw() {
+    if (!this.exploded) {
+      ctxFw.beginPath();
+      ctxFw.arc(this.x, this.y, 3, 0, 2*Math.PI);
+      ctxFw.fillStyle = 'white';
+      ctxFw.fill();
+    } else {
+      this.particles.forEach(p => p.draw());
+    }
+  }
+}
+class Particle {
+  constructor(x,y) {
+    this.x = x; this.y = y;
+    this.size = 2; this.color = 'hsl(' + Math.random()*360 + ', 100%, 50%)';
+    this.speedX = (Math.random()-0.5)*5;
+    this.speedY = (Math.random()-0.5)*5;
+    this.life = 30 + Math.random()*20;
+    this.done = false;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.speedY += 0.05;
+    this.life--;
+    if (this.life <= 0) this.done = true;
+  }
+  draw() {
+    ctxFw.fillStyle = this.color;
+    ctxFw.beginPath();
+    ctxFw.arc(this.x, this.y, this.size, 0, 2*Math.PI);
+    ctxFw.fill();
+  }
+}
+const fireworks = [];
+for(let i=0; i<5; i++) fireworks.push(new Firework());
+function animateFw() {
+  ctxFw.clearRect(0,0,canvasFw.width,canvasFw.height);
+  fireworks.forEach(fw => { fw.update(); fw.draw(); });
+  requestAnimationFrame(animateFw);
+}
+animateFw();
+
+// Sparkles
+const canvasSp = document.getElementById('sparkles');
+const ctxSp = canvasSp.getContext('2d');
+function resizeSp() { canvasSp.width = window.innerWidth; canvasSp.height = window.innerHeight; }
+resizeSp();
+window.addEventListener('resize', resizeSp);
+class Sparkle {
+  constructor() {
+    this.x = Math.random()*canvasSp.width;
+    this.y = Math.random()*canvasSp.height;
+    this.size = Math.random()*2 + 1;
+    this.opacity = Math.random();
+    this.change = 0.02;
+  }
+  update() {
+    this.opacity += this.change;
+    if (this.opacity <= 0 || this.opacity >= 1) this.change = -this.change;
+  }
+  draw() {
+    ctxSp.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+    ctxSp.beginPath();
+    ctxSp.arc(this.x, this.y, this.size, 0, 2*Math.PI);
+    ctxSp.fill();
+  }
+}
+const sparkles = [];
+for(let i=0; i<150; i++) sparkles.push(new Sparkle());
+function animateSparkles() {
+  ctxSp.clearRect(0, 0, canvasSp.width, canvasSp.height);
+  sparkles.forEach(sp => { sp.update(); sp.draw(); });
+  requestAnimationFrame(animateSparkles);
+}
+animateSparkles();
+</script>
+</body>
+</html>
